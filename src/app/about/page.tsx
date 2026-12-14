@@ -58,7 +58,7 @@ const values = [
 
 const timeline = [
   { year: "2026", title: "Founded", description: "Credit Speed Microfinance Pvt Ltd incorporated in UP." },
-  { year: "2026", title: "Launch", description: "Live across Lucknow, Kanpur, Varanasi with 500+ retailers." },
+  { year: "2026", title: "Launch", description: "Live in Kanpur with 60+ partner mobile shops." },
   { year: "2027", title: "Scale", description: "10+ UP cities, 2,000+ retailer network." },
   { year: "Future", title: "Nationwide", description: "India's most trusted smartphone EMI platform." },
 ];

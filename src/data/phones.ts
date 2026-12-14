@@ -19,6 +19,7 @@
  */
 
 import data from "./phone-prices.json";
+import { ANNUAL_RATE_PCT, monthlyEmi } from "@/lib/emi";
 
 /**
  * Whether the shop publishes handsets and instalments.
@@ -101,18 +102,8 @@ export const DEFAULT_TENURE = 8;
 /** Fixed at 20% of the product price. Confirmed against a live Delivery Order. */
 export const DOWN_PAYMENT_PCT = 20;
 
-/**
- * Annual rate, reducing balance.
- *
- * Verified against a real Delivery Order dated 20 Oct 2026: a net loan of
- * ₹24,414 over 6 months produced an EMI of ₹4,383, which a reducing-balance
- * calculation reproduces at 26.00% to within eight paise. A flat-rate
- * calculation is out by ₹235 a month, so the method is not in doubt.
- *
- * Transwarranty have since raised the rate to 27% across all tenures, up from
- * 24.07% on short tenures and 25.45% on long ones.
- */
-export const ANNUAL_RATE_PCT = 27;
+// The rate and the formula live in lib/emi.ts, shared with the homepage calculator.
+export { ANNUAL_RATE_PCT };
 
 /** 3% of the product price plus 18% GST. Matches the DO to the rupee. */
 export const PROCESSING_FEE_PCT = 3;
@@ -147,9 +138,7 @@ export function quote(price: number, months: number): Quote {
   const down = Math.round((price * DOWN_PAYMENT_PCT) / 100);
   const processingFee = Math.round((price * PROCESSING_FEE_PCT * (100 + GST_PCT)) / 10000);
   const financed = price - down;
-  const r = ANNUAL_RATE_PCT / 12 / 100;
-  const f = Math.pow(1 + r, months);
-  const emi = Math.round((financed * r * f) / (f - 1));
+  const emi = Math.round(monthlyEmi(financed, months));
   return {
     down,
     processingFee,

@@ -1,17 +1,16 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { monthlyEmi } from "@/lib/emi";
 
-// EMI formula calibrated to TFL's live disbursement model (verified
-// against an actual Delivery Order: Product 19,273 → DP 3,855 (20%),
-// Proc 682 (3.54%), Loan 15,418, EMI 2,753 @ 6 months).
+// The instalment uses the lender's current rate and method; see lib/emi.ts.
 //
 // Important: Insurance and Dealer-Borne Discount (DBD) are absorbed
 // by the merchant out of their TFL disbursement — they DO NOT enter
 // the customer's loan or EMI. Customer-facing flow is just:
 //
 //   LoanAmount     = ProductPrice − DownPayment
-//   MonthlyEMI     = LoanAmount × (1 + 1.2% × tenure) / tenure
+//   MonthlyEMI     = reducing balance on LoanAmount (lib/emi.ts)
 //   PayableAtStore = DownPayment + ProcessingFee
 //   Total          = (EMI × tenure) + PayableAtStore
 //
@@ -21,7 +20,6 @@ import { motion, AnimatePresence } from "framer-motion";
 const MIN_DOWN_PAYMENT_RATE = 0.20;        // 20% — TFL's required minimum
 const MAX_DOWN_PAYMENT_RATE = 0.9;         // 90% — leave at least 10% to finance
 const PROCESSING_FEE_RATE   = 0.03 * 1.18; // 3% + 18% GST = 3.54% of product value
-const FLAT_RATE_PER_MONTH   = 0.012;       // 1.2% flat per month
 
 const TENURES = [6, 8, 10] as const;
 
@@ -32,9 +30,7 @@ function computeEMI(
 ) {
   const processingFee = productValue * PROCESSING_FEE_RATE;
   const loanAmount    = Math.max(productValue - downPayment, 0);
-  const monthlyEMI    = loanAmount > 0
-    ? (loanAmount * (1 + FLAT_RATE_PER_MONTH * tenureMonths)) / tenureMonths
-    : 0;
+  const monthlyEMI    = monthlyEmi(loanAmount, tenureMonths);
   const payableAtStore = downPayment + processingFee;
   const totalAmount   = monthlyEMI * tenureMonths + payableAtStore;
   return {

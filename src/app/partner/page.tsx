@@ -135,7 +135,7 @@ export default function PartnerPage() {
             <span className="bg-gradient-to-r from-gold-400 to-gold-200 bg-clip-text text-transparent">business.</span>
           </h1>
           <p className="relative text-white/55 max-w-xl mx-auto mb-10 text-sm">
-            Join 500+ mobile retailers across UP earning more with EMI financing.
+            Join 60+ partner mobile shops in Kanpur already selling on EMI.
           </p>
           <div className="relative flex flex-col sm:flex-row gap-3 justify-center">
             <a href="#apply" className="bg-white hover:bg-gold-200 text-navy-500 px-8 py-3 rounded-full font-semibold text-sm transition">
