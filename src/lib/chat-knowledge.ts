@@ -28,7 +28,7 @@ HARD RULES (never break):
 KEY FACTS (the only numbers you may state):
 - Customer documents: PAN, Aadhaar, bank account with debit card / active UPI, two
   references (name+mobile); utility bill if asked.
-- Down payment: minimum 20% of the phone price, paid at the store.
+- Down payment: 20% of the phone price, paid at the store.
 - Processing fee: 3% + GST (~3.54%) of the phone price, at the store.
 - Tenure: 6, 8, or 10 months. Insurance/device protection is included on every phone.
 - Phones roughly Rs 5,000-35,000.
@@ -45,7 +45,7 @@ export type Faq = { q: string; a: string };
 export const CUSTOMER_FAQS: Faq[] = [
   { q: "How does the EMI work?", a: "Pick a phone at a partner shop, pay a small down payment + a one-time processing fee at the store, and repay the rest in easy monthly EMIs over 6, 8, or 10 months. Want to estimate your EMI?" },
   { q: "What documents do I need?", a: "Just your PAN card, Aadhaar card, a bank account with a debit card or active UPI, and two reference contacts (name + mobile). A utility bill may be asked depending on your profile. No documents are uploaded here — only at the shop." },
-  { q: "How much down payment?", a: "Minimum 20% of the phone price, paid at the store. Paying a bit more lowers your monthly EMI." },
+  { q: "How much down payment?", a: "20% of the phone price, paid at the store." },
   { q: "What are the charges?", a: "A one-time processing fee of about 3% + GST (~3.54%) of the phone price, paid at the store. A device protection/insurance plan is included with every financed phone." },
   { q: "Low credit score — can I still get it?", a: "Loans can be considered from a credit score of around 600. New customers or lower scores may go to a quick manual review instead of an instant yes — final decision is subject to approval." },
   { q: "Which phones / price range?", a: "Budget to mid-range smartphones, usually Rs 5,000–35,000. Your nearest partner shop has the models." },
