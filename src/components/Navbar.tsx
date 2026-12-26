@@ -99,15 +99,6 @@ export default function Navbar() {
             {/* Theme toggle (sun/moon) */}
             <ThemeToggle />
 
-            {/* Language toggle — round, hover bubble */}
-            <button className="hidden xl:flex items-center gap-1.5 px-3.5 py-2 text-white/65 hover:text-white text-[13px] font-medium transition-all rounded-full hover:bg-white/[0.08]">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
-              </svg>
-              EN
-            </button>
-
             {/* Retailer Login CTA — Apple-style frosted button */}
             <Link
               href="https://signup.oroboro.in"
