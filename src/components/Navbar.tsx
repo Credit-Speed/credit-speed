@@ -41,10 +41,12 @@ export default function Navbar() {
             <Logo variant="lockup" size="sm" />
           </div>
 
-          {/* Center nav with bubble hover (uses LayoutGroup so the bubble morphs between items) */}
+          {/* Center nav with bubble hover (uses LayoutGroup so the bubble morphs between items).
+              Centred on the page only from xl: that takes about 1240px. Between lg and xl it
+              sits in the row, so it cannot run under the logo or the buttons. */}
           <LayoutGroup>
             <div
-              className="hidden md:flex items-center absolute left-1/2 -translate-x-1/2"
+              className="hidden lg:flex items-center xl:absolute xl:left-1/2 xl:-translate-x-1/2"
               onMouseLeave={() => setHoveredHref(null)}
             >
               {navLinks.map((link) => {
@@ -55,7 +57,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onMouseEnter={() => setHoveredHref(link.href)}
-                    className="relative px-5 py-2.5 text-[15px] font-medium tracking-tight"
+                    className="relative px-3 xl:px-5 py-2.5 text-[14px] xl:text-[15px] font-medium tracking-tight whitespace-nowrap"
                   >
                     {/* Active solid pill (gold) */}
                     {isActive && (
@@ -98,7 +100,7 @@ export default function Navbar() {
             <ThemeToggle />
 
             {/* Language toggle — round, hover bubble */}
-            <button className="hidden lg:flex items-center gap-1.5 px-3.5 py-2 text-white/65 hover:text-white text-[13px] font-medium transition-all rounded-full hover:bg-white/[0.08]">
+            <button className="hidden xl:flex items-center gap-1.5 px-3.5 py-2 text-white/65 hover:text-white text-[13px] font-medium transition-all rounded-full hover:bg-white/[0.08]">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 010 18M12 3a15 15 0 000 18" />
@@ -118,7 +120,7 @@ export default function Navbar() {
 
             {/* Mobile toggle */}
             <button
-              className="md:hidden text-white p-2 rounded-full hover:bg-white/[0.08] transition"
+              className="lg:hidden text-white p-2 rounded-full hover:bg-white/[0.08] transition"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >
@@ -139,7 +141,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden mt-2 nav-glass-scrolled rounded-3xl p-3 space-y-1"
+            className="lg:hidden mt-2 nav-glass-scrolled rounded-3xl p-3 space-y-1 max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain"
           >
             {navLinks.map((link) => (
               <Link
@@ -160,7 +162,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="block bg-white text-navy-500 px-5 py-3 rounded-full text-[14px] font-semibold text-center mt-3"
+              className="block md:hidden bg-white text-navy-500 px-5 py-3 rounded-full text-[14px] font-semibold text-center mt-3"
             >
               Retailer Login
             </Link>
