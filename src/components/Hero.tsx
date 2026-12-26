@@ -168,7 +168,7 @@ function PhoneWithTelemetry() {
             <stop offset="100%" stopColor="#D4A853" stopOpacity="0.7" />
           </linearGradient>
         </defs>
-        {/* Approved 50K -> upper-left phone edge */}
+        {/* Price range -> upper-left phone edge */}
         <motion.path
           d="M 50 90 Q 140 90 200 200"
           stroke="url(#goldLine)"
@@ -233,7 +233,7 @@ function PhoneWithTelemetry() {
             {/* Apna Score visualization in screen */}
             <div className="flex flex-col items-center mt-6">
               <p className="text-white/40 text-[10px] font-medium tracking-[0.25em] uppercase mb-5">
-                Apna Score
+                Sample Apna Score
               </p>
               <div className="relative">
                 <svg className="w-40 h-40 -rotate-90" viewBox="0 0 200 200">
@@ -248,7 +248,7 @@ function PhoneWithTelemetry() {
                     strokeDasharray="552.92"
                     strokeLinecap="round"
                     initial={{ strokeDashoffset: 552.92 }}
-                    animate={{ strokeDashoffset: 110 }}
+                    animate={{ strokeDashoffset: 143.76 }}
                     transition={{ duration: 2.2, delay: 1, ease: "easeOut" }}
                   />
                 </svg>
@@ -259,7 +259,7 @@ function PhoneWithTelemetry() {
                     transition={{ duration: 0.5, delay: 1.5 }}
                     className="text-white text-5xl font-bold tracking-tight"
                   >
-                    742
+                    744
                   </motion.span>
                   <span className="text-gold-400 text-[10px] font-medium tracking-widest mt-1">
                     EXCELLENT
@@ -279,14 +279,14 @@ function PhoneWithTelemetry() {
                 <span className="text-white/40 text-[9px] font-semibold tracking-widest uppercase">
                   Active EMI
                 </span>
-                <span className="text-white/60 text-[9px] font-medium">3/12</span>
+                <span className="text-white/60 text-[9px] font-medium">6/8</span>
               </div>
               <p className="text-white font-bold text-sm mb-2">Samsung S24</p>
               <div className="w-full bg-white/8 rounded-full h-1 overflow-hidden">
                 <motion.div
                   className="bg-gold-400 h-1 rounded-full"
                   initial={{ width: 0 }}
-                  animate={{ width: "25%" }}
+                  animate={{ width: "75%" }}
                   transition={{ delay: 2, duration: 1, ease: "easeOut" }}
                 />
               </div>
@@ -295,7 +295,7 @@ function PhoneWithTelemetry() {
         </div>
       </motion.div>
 
-      {/* Telemetry card 1 — Approved ₹50K (upper left) */}
+      {/* Telemetry card 1 — price range (upper left) */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -308,10 +308,10 @@ function PhoneWithTelemetry() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           </div>
-          <p className="text-white/50 text-[10px] font-medium tracking-wider uppercase">Approved</p>
+          <p className="text-white/50 text-[10px] font-medium tracking-wider uppercase">Phones up to</p>
         </div>
         <p className="text-white font-display text-2xl tracking-tight">₹35,000</p>
-        <p className="text-white/40 text-[10px] mt-0.5">pre-approved limit</p>
+        <p className="text-white/40 text-[10px] mt-0.5">on EMI</p>
       </motion.div>
 
       {/* Telemetry card 2 — 5 Min Decision (upper right) */}

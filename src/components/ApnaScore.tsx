@@ -20,7 +20,7 @@ export default function ApnaScore() {
           >
             <div className="glass-strong rounded-3xl p-8 w-full max-w-sm">
               <p className="text-gold-400 text-[10px] font-semibold tracking-[0.25em] uppercase mb-6">
-                Apna Score
+                Sample score
               </p>
 
               <div className="flex justify-center mb-7">
@@ -37,13 +37,13 @@ export default function ApnaScore() {
                       strokeDasharray="339.29"
                       strokeLinecap="round"
                       initial={{ strokeDashoffset: 339.29 }}
-                      whileInView={{ strokeDashoffset: 84.82 }}
+                      whileInView={{ strokeDashoffset: 88.22 }}
                       viewport={{ once: true }}
                       transition={{ duration: 1.8, ease: "easeOut" }}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-white font-display text-4xl tracking-tight">742</span>
+                    <span className="text-white font-display text-4xl tracking-tight">744</span>
                     <span className="text-gold-400 text-[10px] font-medium tracking-widest mt-1">EXCELLENT</span>
                   </div>
                 </div>
@@ -66,28 +66,9 @@ export default function ApnaScore() {
                   </div>
                 </div>
 
-                <div className="bg-white/5 border border-white/5 rounded-xl p-3.5">
-                  <div className="flex justify-between items-center mb-1.5">
-                    <span className="text-white/70 text-xs font-medium">Credit Limit</span>
-                    <span className="text-gold-400 text-xs font-bold tabular-nums">&#8377;18,000</span>
-                  </div>
-                  <div className="bg-white/8 rounded-full h-1.5 overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: "75%" }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 1.2, delay: 0.6 }}
-                      className="bg-gold-400 h-1.5 rounded-full"
-                    />
-                  </div>
-                </div>
-
                 <div className="bg-gold-400/10 border border-gold-400/20 rounded-xl p-3.5 text-center">
                   <p className="text-gold-400 text-xs font-semibold">
-                    Next milestone: 8 on-time payments
-                  </p>
-                  <p className="text-gold-400/60 text-[11px] mt-0.5">
-                    Unlock &#8377;25,000 pre-approved limit
+                    Milestone reached: 6 on-time EMIs
                   </p>
                 </div>
               </div>
@@ -103,23 +84,23 @@ export default function ApnaScore() {
             className="lg:col-span-7"
           >
             <p className="text-gold-400/80 text-xs font-medium tracking-[0.25em] uppercase mb-4">
-              Build Credit. Unlock More.
+              Pay on time. Build your score.
             </p>
             <h2 className="font-display text-white text-5xl sm:text-6xl lg:text-7xl tracking-tighter leading-[0.95] mb-6">
-              Introducing<br />
+              Apna Score.<br />
               <span className="bg-gradient-to-r from-gold-400 to-gold-200 bg-clip-text text-transparent">
-                Apna Score.
+                Coming soon.
               </span>
             </h2>
             <p className="text-white/50 mb-10 max-w-md">
-              Every on-time EMI builds your credit profile. Higher score, higher limits, faster approvals.
+              Every EMI you pay on time builds your Apna Score with Credit Speed.
             </p>
 
             <div className="space-y-5">
               {[
                 { n: "1", t: "Pay EMIs on time", d: "Each payment grows your score." },
-                { n: "2", t: "Watch your score grow", d: "Hit milestones, unlock limits." },
-                { n: "3", t: "Upgrade seamlessly", d: "Pre-approved — zero documents next time." },
+                { n: "2", t: "Reach Excellent", d: "Six on-time EMIs take you to Excellent." },
+                { n: "3", t: "Ready for your next phone?", d: "Good payers hear from us first. The lender approves every loan." },
               ].map((s) => (
                 <div key={s.n} className="flex gap-4">
                   <div className="w-9 h-9 bg-gold-400/10 border border-gold-400/20 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -132,6 +113,10 @@ export default function ApnaScore() {
                 </div>
               ))}
             </div>
+
+            <p className="text-white/50 text-xs mt-8 max-w-md">
+              Apna Score is Credit Speed&apos;s own score, not a CIBIL score.
+            </p>
           </motion.div>
         </div>
       </div>
