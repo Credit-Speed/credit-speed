@@ -209,11 +209,12 @@ function PhoneWithTelemetry() {
       </svg>
 
       {/* Phone — center, slight tilt */}
+      {/* x and rotate are motion values: a plain transform here is overwritten as soon as the float starts. */}
       <motion.div
-        animate={{ y: [0, -10, 0] }}
+        initial={{ x: "-50%", y: "-50%", rotate: -4 }}
+        animate={{ y: ["-50%", "calc(-50% - 10px)", "-50%"] }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10"
-        style={{ transform: "translate(-50%, -50%) rotate(-4deg)" }}
+        className="absolute left-1/2 top-1/2 z-10"
       >
         <div
           className="relative w-[260px] h-[540px] rounded-[2.5rem] p-2 shadow-2xl"
@@ -230,11 +231,8 @@ function PhoneWithTelemetry() {
             {/* Notch */}
             <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full" />
 
-            {/* Apna Score visualization in screen */}
+            {/* Apna Score in the screen. The screen is dark in both themes, so its text must not use text-white, which turns navy in the light theme. */}
             <div className="flex flex-col items-center mt-6">
-              <p className="text-white/40 text-[10px] font-medium tracking-[0.25em] uppercase mb-5">
-                Sample Apna Score
-              </p>
               <div className="relative">
                 <svg className="w-40 h-40 -rotate-90" viewBox="0 0 200 200">
                   <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="6" />
@@ -257,7 +255,7 @@ function PhoneWithTelemetry() {
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, delay: 1.5 }}
-                    className="text-white text-5xl font-bold tracking-tight"
+                    className="text-[#FFFFFF] text-5xl font-bold tracking-tight"
                   >
                     744
                   </motion.span>
@@ -266,6 +264,9 @@ function PhoneWithTelemetry() {
                   </span>
                 </div>
               </div>
+              <p className="text-[#C9D1DE] text-[10px] font-medium tracking-[0.25em] uppercase mt-3">
+                Sample Apna Score
+              </p>
             </div>
 
             {/* Active EMI mini card on screen */}
